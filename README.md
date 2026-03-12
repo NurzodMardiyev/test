@@ -17,7 +17,8 @@ Loyihada - kirish, asosiy dashboard va yuk haqidagi informatsiya pagelaridan ibo
 cmd yoki bash qora oynasiga kiring
 ```git clone https://github.com/NurzodMardiyev/test.git```
 comandasini bering!
-```npm install``` comondasi orqali node modulesni yuklab olasiz va loyihaga run berasiz.
+```npm install``` comondasi orqali node modulesni yuklab olasiz va loyihaga
+```npm start``` run berasiz.
 
 ## Muhim
 Agar Jadval malumotlari yuklanmasdan loading bo'lib tursa hoxlagan buttonni bosish jadvalni yuklaydi.
