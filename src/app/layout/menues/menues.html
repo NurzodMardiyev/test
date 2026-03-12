@@ -1,0 +1,27 @@
+@if (deviceService.isDesktop()) {
+
+  <nav class="flex flex-col items-center gap-2 w-full mt-4 px-1">
+    @for (menu of menuItems; let i = $index; track menu.routerLink) {
+
+      <div
+        class="menu-item flex w-full justify-center relative hover:bg-[var(--p-primary-50)]
+             dark:hover:bg-[var(--p-surface-800)] transition-colors rounded
+             cursor-pointer"
+        [routerLink]="menu.routerLink"
+        routerLinkActive="activ-link-btn"
+        [routerLinkActiveOptions]="{ exact: false }"
+        pRipple
+      >
+        <i
+          [class]="menu.icon"
+          class="pi text-gray-500 text-[1.4rem] py-6 relative z-10"
+        ></i>
+      </div>
+
+    }
+  </nav>
+
+}
+@else if (deviceService.isMobile()) {
+
+}

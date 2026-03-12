@@ -1,0 +1,148 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "shipmentId": 2341,
+      "status": "ACTIVE",
+      "statusName": "Faol",
+      "insTime": "2024-04-21T09:15:00",
+      "insUserName": "Karimov Jasur",
+      "comment": "Yuk qabul qilindi va yo'lga chiqarildi"
+    },
+    {
+      "id": 2,
+      "shipmentId": 2341,
+      "status": "ON_ROAD",
+      "statusName": "Yo'lda",
+      "insTime": "2024-04-21T14:30:00",
+      "insUserName": "Toshmatov Sardor",
+      "comment": null
+    },
+    {
+      "id": 3,
+      "shipmentId": 2341,
+      "status": "DELIVERED",
+      "statusName": "Yetkazildi",
+      "insTime": "2024-04-22T11:00:00",
+      "insUserName": "Rahimov Bobur",
+      "comment": "Muvaffaqiyatli yetkazib berildi"
+    },
+    {
+      "id": 4,
+      "shipmentId": 2340,
+      "status": "ACTIVE",
+      "statusName": "Faol",
+      "insTime": "2024-04-20T08:00:00",
+      "insUserName": "Karimov Jasur",
+      "comment": null
+    },
+    {
+      "id": 5,
+      "shipmentId": 2340,
+      "status": "ON_ROAD",
+      "statusName": "Yo'lda",
+      "insTime": "2024-04-20T13:45:00",
+      "insUserName": "Nazarov Ulugbek",
+      "comment": "Haydovchi: Aliyev Mansur"
+    },
+    {
+      "id": 6,
+      "shipmentId": 2338,
+      "status": "ACTIVE",
+      "statusName": "Faol",
+      "insTime": "2024-04-18T07:30:00",
+      "insUserName": "Karimov Jasur",
+      "comment": null
+    },
+    {
+      "id": 7,
+      "shipmentId": 2338,
+      "status": "ON_ROAD",
+      "statusName": "Yo'lda",
+      "insTime": "2024-04-18T10:00:00",
+      "insUserName": "Toshmatov Sardor",
+      "comment": null
+    },
+    {
+      "id": 8,
+      "shipmentId": 2338,
+      "status": "DELIVERED",
+      "statusName": "Yetkazildi",
+      "insTime": "2024-04-19T16:20:00",
+      "insUserName": "Rahimov Bobur",
+      "comment": "Oluvchi imzo chekdi"
+    },
+    {
+      "id": 9,
+      "shipmentId": 2335,
+      "status": "ACTIVE",
+      "statusName": "Faol",
+      "insTime": "2024-04-15T09:00:00",
+      "insUserName": "Karimov Jasur",
+      "comment": null
+    },
+    {
+      "id": 10,
+      "shipmentId": 2335,
+      "status": "CANCELLED",
+      "statusName": "Bekor qilindi",
+      "insTime": "2024-04-15T17:00:00",
+      "insUserName": "Yusupov Otabek",
+      "comment": "Mijoz talabi bilan bekor qilindi"
+    },
+    {
+      "id": 11,
+      "shipmentId": 2330,
+      "status": "ACTIVE",
+      "statusName": "Faol",
+      "insTime": "2024-04-12T08:30:00",
+      "insUserName": "Karimov Jasur",
+      "comment": null
+    },
+    {
+      "id": 12,
+      "shipmentId": 2328,
+      "status": "ACTIVE",
+      "statusName": "Faol",
+      "insTime": "2024-04-10T07:00:00",
+      "insUserName": "Karimov Jasur",
+      "comment": "Xavfli yuk — maxsus transport"
+    },
+    {
+      "id": 13,
+      "shipmentId": 2328,
+      "status": "ON_ROAD",
+      "statusName": "Yo'lda",
+      "insTime": "2024-04-10T12:00:00",
+      "insUserName": "Nazarov Ulugbek",
+      "comment": null
+    },
+    {
+      "id": 14,
+      "shipmentId": 2325,
+      "status": "ACTIVE",
+      "statusName": "Faol",
+      "insTime": "2024-04-08T09:00:00",
+      "insUserName": "Karimov Jasur",
+      "comment": null
+    },
+    {
+      "id": 15,
+      "shipmentId": 2325,
+      "status": "ON_ROAD",
+      "statusName": "Yo'lda",
+      "insTime": "2024-04-08T14:00:00",
+      "insUserName": "Toshmatov Sardor",
+      "comment": null
+    },
+    {
+      "id": 16,
+      "shipmentId": 2325,
+      "status": "DELIVERED",
+      "statusName": "Yetkazildi",
+      "insTime": "2024-04-09T10:30:00",
+      "insUserName": "Rahimov Bobur",
+      "comment": null
+    }
+  ]
+}

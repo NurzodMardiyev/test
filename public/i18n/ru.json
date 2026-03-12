@@ -1,0 +1,14 @@
+{
+  "app": {
+    "main": "OOO Litez Services",
+    "header": "Логистическая компания",
+    "logout": "Выход"
+  },
+  "main": {
+    "Jami_yuklar": "Всего грузов",
+    "Faol": "Активные",
+    "Yolda": "В пути",
+    "Yetkazildi": "Доставлено",
+    "Bekor_qilindi": "Отменено"
+  }
+}

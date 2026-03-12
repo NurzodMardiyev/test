@@ -1,0 +1,33 @@
+<div class="grid gap-4" [ngClass]="gridCols">
+  @for (card of cards; track card.id) {
+    <p-card
+      (click)="onClick(card.id)"
+      class="shadow-lg rounded-xl p-card-custom transition delay-50 duration-150 ease-in-out"
+      [ngClass]="{
+      'hover:-translate-y-1 hover:scale-105 cursor-pointer': shouldHover(card)
+    }">
+
+      <ng-template #content>
+        <div class="flex justify-between items-start p-4">
+          <div>
+            <h2 class="text-2xl font-bold" [ngClass]="card.countColor">
+              {{ card.count }} ta
+            </h2>
+          </div>
+          <i [class]="card.icon + ' pr-6 pt-3'" [ngClass]="card.countColor" style="font-size: 1.6rem"></i>
+        </div>
+      </ng-template>
+
+      <ng-template #footer>
+        <div
+          class="grid grid-cols-1 divide-x divide-white text-white rounded-b-xl text-center text-sm font-semibold"
+          [ngClass]="card.footerColor">
+          <div class="px-2 py-3 text-start">
+            <p class="font-bold text-md">{{ 'main.' + card.title | translate }}</p>
+          </div>
+        </div>
+      </ng-template>
+    </p-card>
+  }
+
+</div>

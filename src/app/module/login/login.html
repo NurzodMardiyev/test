@@ -1,0 +1,94 @@
+<div class="login-wrapper">
+  <div class="login-bg">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+  </div>
+
+  <div class="login-card">
+
+    <div class="login-logo">
+      <div class="logo-icon">
+        <i class="pi pi-truck"></i>
+      </div>
+      <p class="login-brand">Logistika</p>
+    </div>
+
+    <h1 class="login-title">Kirish</h1>
+
+    @if (errorMessage) {
+      <div class="error-banner">
+        <i class="pi pi-exclamation-circle"></i>
+        {{ errorMessage }}
+      </div>
+    }
+
+    <!-- Form -->
+    <div class="login-form">
+      <div class="field">
+        <label for="phone" class="field-label">Telefon raqami</label>
+        <p-icon-field iconPosition="left" class="w-full">
+          <p-inputicon class="pi pi-phone" />
+          <input
+            id="phone"
+            type="tel"
+            pInputText
+            class="w-full"
+            placeholder="+998 90 123 45 67"
+            [(ngModel)]="phone"
+            (keyup.enter)="onSubmit()"
+            autocomplete="tel"
+          />
+        </p-icon-field>
+      </div>
+
+      <div class="field">
+        <label for="password" class="field-label">Parol</label>
+        <p-password
+          id="password"
+          [(ngModel)]="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          class="w-full"
+          inputStyleClass="w-full"
+          placeholder="••••••••"
+          (keyup.enter)="onSubmit()"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <p-button
+        label="Kirish"
+        styleClass="w-full login-btn"
+        [loading]="isLoading"
+        [disabled]="isLoading"
+        (onClick)="onSubmit()"
+      />
+
+      <div class="text-center mt-3">
+        <button class="forgot-link" (click)="onForgotPassword()">
+          Parolni unutdingizmi?
+        </button>
+      </div>
+
+    </div>
+
+    <div class="demo-hint">
+      <p class="demo-title">Kirish uchun:</p>
+      <div class="demo-row">
+        <span class="demo-badge admin">Admin</span>
+        <span class="demo-creds">+998901234567 / admin123</span>
+      </div>
+      <div class="demo-row">
+        <span class="demo-badge user">User</span>
+        <span class="demo-creds">+998901111111 / user123</span>
+      </div>
+      <div class="demo-row">
+        <span class="demo-badge driver">Driver</span>
+        <span class="demo-creds">+998902222222 / driver123</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>

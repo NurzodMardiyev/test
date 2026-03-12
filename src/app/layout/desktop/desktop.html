@@ -1,0 +1,77 @@
+<div class="h-screen flex ">
+
+<!-- FLOATING SLIM SIDEBAR -->
+  <aside
+    class="w-24 py-2 flex flex-col items-center gap-4 my-4 ml-4
+         rounded-2xl shadow-lg bg-white dark:bg-[var(--p-surface-900)]
+          flex-shrink-0">
+
+
+    <!-- LOGO -->
+    <div class="w-16 h-15  rounded-xl flex items-center justify-center">
+      <img src="/logo.png" alt="Logo">
+    </div>
+
+    <div class="w-full px-1">
+      <app-menues></app-menues>
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="mt-auto flex flex-col gap-3">
+      <p-button size="large" [text]="true" icon="pi pi-question-circle" />
+      <p-divider [layout]="'horizontal'"></p-divider>
+      <p-button size="large" [text]="true" icon="pi pi-cog" (onClick)="toggle($event)" />
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="flex-1 flex flex-col px-6  pt-4 gap-4  ">
+
+    <!-- HEADER -->
+    <header class="flex items-center justify-between ">
+      <div class="md:min-w-[500px]">
+        <h1 class="text-2xl font-bold text-green-800 animated-header">{{ 'app.main' | translate }}</h1>
+        <p class="font-bold text-md text-green-800">{{ 'app.header' | translate }}</p>
+      </div>
+
+
+      <div class="flex items-center gap-3 md:min-w-[600px] justify-end">
+        <app-language-switcher></app-language-switcher>
+        <p-iconfield>
+          <p-inputicon class="pi pi-search" />
+          <input
+            type="text"
+            pInputText
+            placeholder="Search"
+            pSize="small"
+            class="!transition-all !duration-300"
+            [ngClass]="{'w-[300px]': expanded, '!w-[100px]': !expanded}"
+            (focus)="expanded = true"
+            (blur)="expanded = false"
+          />
+        </p-iconfield>
+
+        <theme-switcher [toTop]="false"></theme-switcher>
+
+        <p-button [text]="true"><i class="pi pi-sign-out" style="font-size: 1.2rem" (click)="logout()"></i></p-button>
+      </div>
+    </header>
+
+    <!-- CONTENT GRID -->
+    <div class="grid grid-cols-12 gap-6 overflow-y-auto">
+      <section #animated_box class="animated-header col-span-12 rounded pr-2 min-h-[400px]">
+        <router-outlet></router-outlet>
+      </section>
+    </div>
+
+  </div>
+</div>
+
+
+<p-popover #op>
+  <div class="flex flex-col gap-4">
+    <div>
+      <span class="font-medium block mb-2">Team Members</span>
+    </div>
+  </div>
+</p-popover>

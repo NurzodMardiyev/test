@@ -1,0 +1,16 @@
+{
+  "app": {
+    "main": "OOO Litez Services",
+    "header": "Logistics Company",
+    "logout": "Logout"
+  },
+  "main": {
+    "Jami_yuklar": "Total Shipments",
+    "Faol": "Active",
+    "Yolda": "On the Way",
+    "Yetkazildi": "Delivered",
+    "Bekor_qilindi": "Canceled"
+  }
+}
+
+

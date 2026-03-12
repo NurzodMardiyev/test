@@ -1,0 +1,16 @@
+{
+  "app": {
+    "main": "OOO Litez Services",
+    "header": "Logistik kompaniya",
+    "logout": "Chiqish"
+  },
+  "main": {
+    "Jami_yuklar": "Jami yuklar",
+    "Faol": "Faol",
+    "Yolda": "Yo'lda",
+    "Yetkazildi": "Yetkazildi",
+    "Bekor_qilindi": "Bekor qilindi"
+  }
+}
+
+

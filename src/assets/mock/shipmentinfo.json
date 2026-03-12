@@ -1,0 +1,43 @@
+{
+  "id": 2341,
+  "marshrut": "Toshkent → Samarqand",
+  "yukTuri": "Ofragile",
+  "vazn": "12.5 tn",
+  "narx": 4500000,
+  "holat": "Faol",
+  "holatType": "success",
+  "yaratilganSana": "21.04.2024",
+  "transport": {
+    "raqam": "AN TGA",
+    "yuk_sig'im": "25 tonna",
+    "icon": "pi pi-truck"
+  },
+  "haydovchi": {
+    "ism": "Anvar Akhmedov",
+    "telefon": "+998 90 123 45 67"
+  },
+  "holatTarixi": [
+    {
+      "sana": "21.04.2024",
+      "dan": "Faol",
+      "ga": "Yo'lda",
+      "xodim": "Anvar Akhmedov",
+      "type": "warn"
+    },
+    {
+      "sana": "20.04.2024",
+      "dan": "Moderatsiya",
+      "ga": "Faol",
+      "xodim": "Dilshod Karimov",
+      "type": "success"
+    },
+    {
+      "sana": "19.04.2024",
+      "dan": null,
+      "ga": "Yangi yaratildi",
+      "xodim": "Tizim",
+      "type": "info"
+    }
+  ],
+  "mumkinHolatlar": ["Faol", "Yo'lda", "Yetkazildi", "Bekor qilindi"]
+}

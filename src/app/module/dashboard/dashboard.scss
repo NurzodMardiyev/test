@@ -1,0 +1,27 @@
+.multi-progress {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  margin-top: 20px;
+}
+
+.segment {
+  border-radius: 10px;
+}
+.app-card:hover {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 3px 5px 10px rgba(0, 0, 0, 0.09);
+  transition: 0.3s;
+  .app-icon {
+    scale: 1.1;
+    transition: scale 0.3s;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+
+  }
+}
+
+.table-style-v1 th {
+  background-color: var(--p-primary-color);
+  color: white;
+}
+
+

@@ -1,0 +1,77 @@
+/***** custom styles *****/
+.table-style-v1 th {
+  background-color: #A2D0FEFF !important;
+  border-right: 1px dashed #4068e0 !important;
+  color: #201F20FF !important;
+  border-bottom: 1px dashed #101b33 !important;
+}
+
+.table-style-v1-row2 th {
+  padding: 0 4px;
+  text-align: center;
+}
+
+/***************/
+@media screen and (max-width: 960px) {
+  :host ::ng-deep {
+    .p-datatable {
+      &.p-datatable-customers {
+        .p-datatable-thead > tr > th,
+        .p-datatable-tfoot > tr > td {
+          display: none !important;
+        }
+
+        .p-datatable-tbody > tr {
+          border-bottom: 1px solid var(--layer-2);
+
+          > td {
+            text-align: left;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            border: 0 none;
+
+            .p-column-title {
+              min-width: 30%;
+              display: inline-block;
+              font-weight: bold;
+            }
+
+            p-progressbar {
+              width: 100%;
+            }
+
+            &:last-child {
+              border-bottom: 1px solid var(--surface-d);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.custom-class-toolbar {
+  --p-toolbar-background: transparentize();
+}
+
+.p-dialog-footer {
+  margin: 0;
+  padding: 0;
+  -webkit-box-shadow: 0px 10px 14px 7px rgba(34, 60, 80, 0.33);
+  -moz-box-shadow: 0px 10px 14px 7px rgba(34, 60, 80, 0.33);
+  box-shadow: 0px 10px 14px 7px rgba(34, 60, 80, 0.33);
+}
+
+.p-dialog-header {
+  padding: 15px 15px 15px;
+  margin-bottom: 20px;
+  -webkit-box-shadow: 0px -3px 14px 7px rgba(34, 60, 80, 0.33);
+  -moz-box-shadow: 0px -3px 14px 7px rgba(34, 60, 80, 0.33);
+  box-shadow: 0px -3px 14px 7px rgba(34, 60, 80, 0.33);
+}
+
+
+:host ::ng-deep .table-style-v1 th.filtered-column {
+  border-bottom: 3px solid #e10000 !important;
+}

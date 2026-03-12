@@ -1,0 +1,242 @@
+<div class="w-full flex justify-between pt-3 pb-2 px-3">
+  <div class="flex items-center gap-2">
+
+    <p-date-picker
+      size="small"
+      [(ngModel)]="dateStart"
+      [showIcon]="true"
+      [showOnFocus]="false"
+      fluid="true"
+      [showButtonBar]="true"
+      inputId="inputDateStart"
+      dateFormat="dd-mm-yy"
+      placeholder="DD-MM-YYYY"
+      class="text-xs w-[180px]"
+      panelStyleClass="text-xs"
+      (onSelect)="loadData()"
+      (onInput)="loadData()"
+      (onClear)="loadData()"
+    />
+
+    <p-date-picker
+      size="small"
+      [(ngModel)]="dateEnd"
+      [showIcon]="true"
+      [showOnFocus]="false"
+      [showButtonBar]="true"
+      fluid="true"
+      inputId="inputDateEnd"
+      dateFormat="dd-mm-yy"
+      placeholder="DD-MM-YYYY"
+      class="text-xs w-[180px]"
+      panelStyleClass="text-xs"
+      (onSelect)="loadData()"
+      (onInput)="loadData()"
+      (onClear)="loadData()"
+    />
+
+  </div>
+
+  <div class="flex items-center justify-end w-full gap-2">
+    <p-icon-field iconPosition="right" class="h-8 text-sm">
+      <input
+        type="text"
+        pInputText
+        pSize="small"
+        class="h-8"
+        placeholder="Qidiruv..."
+        [(ngModel)]="searchValue"
+        (input)="loadData()"
+      />
+      <p-inputicon class="pi pi-search mr-2"/>
+    </p-icon-field>
+
+    <div class="flex items-center gap-2">
+      @if (isOutlet && canCreate) {
+        <p-button
+          size="small"
+          icon="pi pi-plus"
+          label="Yangi yaratish"
+          [outlined]="true"
+          (onClick)="openModal.emit()"
+        />
+      }
+
+      <p-button
+        size="small"
+        icon="pi pi-filter-slash"
+        label="Filtr"
+        [outlined]="true"
+        (click)="clear(dtMainTablePaidUp)"
+        [disabled]="isLoading"
+      />
+    </div>
+  </div>
+</div>
+
+<div class="card p-3 m-0" style="min-height: 79vh">
+  <div class="relative">
+    <p-table
+      size="small"
+      #dtMainTablePaidUp
+      [value]="tableData"
+      [rowHover]="true"
+      dataKey="id"
+      [rows]="rows"
+      [showCurrentPageReport]="true"
+      [rowsPerPageOptions]="rowsPerPageOptions"
+      [paginator]="true"
+      currentPageReportTemplate="{totalPages} tadan {currentPage}-sahifa, jami {totalRecords} tadan {first}-{last} gacha"
+      [filterDelay]="0"
+      [globalFilterFields]="globalFilterFields"
+      (onSort)="onSort($event)"
+      (onFilter)="onFilter($event)"
+      [scrollable]="true"
+      [totalRecords]="totalRecords"
+      [lazy]="true"
+      (onLazyLoad)="pageChange($event)"
+      [first]="first"
+      [pageLinks]="5"
+      [showJumpToPageInput]="true"
+      scrollHeight="600px"
+      class="p-datatable-gridlines p-datatable-sm text-xs"
+    >
+
+      <ng-template pTemplate="header">
+        <tr class="table-style-v1">
+          <th class="text-center w-[50px]" pFrozenColumn alignFrozen="left" [frozen]="countFrozen">
+            №
+          </th>
+          @for (col of tableHeader.headerRow; track col.id) {
+            <th
+              [ngClass]="[col.className, isColumnFiltered(col.field) ? 'filtered-column' : '']"
+              [pSortableColumn]="col.orderable ? col.field : ''"
+            >
+              {{ col.title }}
+              @if (col.orderable) {
+                <app-table-sort [field]="col.field"/>
+              }
+              @if (col.searchable && col.isHaveFilterIcon) {
+                <p-columnFilter type="text" [field]="col.field" display="menu" [showOperator]="true"/>
+              }
+            </th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+        <tr style="height: 40px" (click)="handleCardClick($event, rowData.id)">
+
+          <td pFrozenColumn alignFrozen="left" class="text-center text-nowrap font-medium">
+            {{ first + rowIndex + 1 }}
+          </td>
+
+          @for (col of tableHeader.headerRow; track col.id) {
+            <td class="text-center text-nowrap">
+
+              @if (!isLoading) {
+                @if (col.isType === 'date_time') {
+                  <!-- date_time -->
+                  @if (getDateValue(rowData, col); as v) {
+                    {{ v | date:'dd.MM.yyyy HH:mm' }}
+                  } @else {
+                    <span>-</span>
+                  }
+                } @else if (col.isType === 'date') {
+                  <!-- date -->
+                  @if (getDateValue(rowData, col); as v) {
+                    {{ v | date:'dd.MM.yyyy' }}
+                  } @else {
+                    <span>-</span>
+                  }
+                } @else if (col.isType === 'number') {
+                  <!-- number -->
+                  @if (rowData[col.field] !== null && rowData[col.field] !== undefined) {
+                    <span
+                      class="block max-w-[200px] truncate"
+                      [pTooltip]="col.tooltip ? rowData[col.field] : null"
+                      tooltipPosition="top">
+                      {{ rowData[col.field] | thousandSpaceNumber }}
+                    </span>
+                  } @else {
+                    <span>-</span>
+                  }
+                } @else if (col.isType === 'tag') {
+                  @if (rowData[col.field]) {
+                    <p-tag
+                      [value]="rowData[col.field]"
+                      [severity]="getTagSeverity(rowData[col.field])"
+                      class="text-xs px-2 py-1">
+                    </p-tag>
+                  } @else {
+                    <span>-</span>
+                  }
+                } @else if (col.isType === 'status') {
+                  @if (rowData[col.field]) {
+                    <p-tag
+                      [value]="rowData[col.field]"
+                      [severity]="getStatusSeverity(rowData[col.field], rowData)"
+                      class="text-xs px-3 py-1 rounded-full">
+                    </p-tag>
+                  } @else {
+                    <span>-</span>
+                  }
+                } @else if (col.isType === 'button') {
+                    <p-button
+                      (click)="$event.stopPropagation(); openModal.emit(rowData)"
+                      class="text-xs px-3 py-1 rounded-full" outlined>
+                      <i class="pi pi-history"></i>
+                    </p-button>
+                } @else {
+                  @if (rowData[col.field] !== '' && rowData[col.field] !== null && rowData[col.field] !== undefined) {
+                    <span
+                      class="block max-w-[200px] truncate"
+                      [pTooltip]="col.tooltip ? rowData[col.field] : null"
+                      tooltipPosition="top"
+                      [ngClass]="{'cursor-pointer text-blue-600 hover:underline': col.isClickable}"
+                      (click)="handleCardClick($event, rowData.id)">
+                      {{ col.isSumma ? (rowData[col.field] | thousandSpace) : rowData[col.field] }}
+                    </span>
+                  } @else {
+                    <span>-</span>
+                  }
+                }
+
+              } @else {
+                <p-skeleton width="80%" height="1rem"></p-skeleton>
+              }
+            </td>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td [attr.colspan]="tableHeader.headerRow?.length + 1" class="text-center h-[400px]">
+            @if (isError) {
+              <span class="text-red-600 font-medium">
+                <i class="pi pi-times-circle mr-2"></i>
+                Server bilan bog'lanishda xatolik
+              </span>
+            } @else {
+              <span class="text-gray-400">
+                <i class="pi pi-inbox mr-2 text-2xl"></i><br/>
+                Ma'lumotlar topilmadi
+              </span>
+            }
+          </td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+
+    <!-- Loading overlay -->
+    @if (isLoading) {
+      <div class="absolute inset-0 bg-white/70 flex flex-col items-center justify-center z-10">
+        <i class="pi pi-spin pi-spinner text-4xl text-blue-500 mb-2" style="animation-duration: 0.5s;"></i>
+        <span class="text-sm text-gray-600">Ma'lumotlar yuklanmoqda...</span>
+      </div>
+    }
+
+  </div>
+</div>

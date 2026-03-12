@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "phone": "+998901234567",
+    "password": "admin123",
+    "fullName": "Adminov Admin Adminovich",
+    "role": "ROLE_ADMIN",
+    "permissions": [
+      "ROLE_LOGISTICS_READ",
+      "ROLE_LOGISTICS_CREATE",
+      "ROLE_LOGISTICS_UPDATE",
+      "ROLE_LOGISTICS_DELETE",
+      "ROLE_LOGISTICS_STATUS_CHANGE",
+      "ROLE_LOGISTICS_ADMIN"
+    ]
+  },
+  {
+    "id": 2,
+    "phone": "+998901111111",
+    "password": "user123",
+    "fullName": "Usmonov User Umarovich",
+    "role": "ROLE_USER",
+    "permissions": [
+      "ROLE_LOGISTICS_READ",
+      "ROLE_LOGISTICS_STATUS_CHANGE"
+    ]
+  },
+  {
+    "id": 3,
+    "phone": "+998902222222",
+    "password": "driver123",
+    "fullName": "Haydovchi Hamid Hamidovich",
+    "role": "ROLE_DRIVER",
+    "permissions": [
+      "ROLE_LOGISTICS_READ"
+    ]
+  }
+]

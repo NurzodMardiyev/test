@@ -1,0 +1,28 @@
+<div class="p-4">
+
+  <app-status
+    [cards]="cardConfigs"
+    [gridCols]="'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5'"
+    (cardClick)="onCardClickStatus($event)">
+  </app-status>
+
+  <div class="mt-4">
+    <app-data-table
+      [tableHeader]="tableHeader"
+      [tableData]="tableData"
+      [loadFn]="shipmentsLoadFn"
+      [isOutlet]="false"
+      [canCreate]="false"
+      (openModal)="onModalOpen($event)"
+      (cardClick)="onCardClick($event)"
+    />
+  </div>
+
+</div>
+
+<app-history
+  [(visible)]="historyVisible"
+  [shipmentId]="historyShipmentId"
+  [titleName]="historyTitleName"
+  (closed)="onHistoryClosed()">
+</app-history>

@@ -1,0 +1,107 @@
+{
+  "data": [
+    {
+      "id": 2341,
+      "marshrut": "Toshkent → Samarqand",
+      "yukTuri": "Ofragile",
+      "vazn": "12.5 tn",
+      "narx": "1 200 000",
+      "holat": "Faol",
+      "holatType": "success",
+      "yaratilganSana": "21.04.2024"
+    },
+    {
+      "id": 2340,
+      "marshrut": "Nukus → Farg'ona",
+      "yukTuri": "General",
+      "vazn": "8 tn",
+      "narx": "850 000",
+      "holat": "Yo'lda",
+      "holatType": "warning",
+      "yaratilganSana": "20.04.2024"
+    },
+    {
+      "id": 2338,
+      "marshrut": "Andijon → Buxoro",
+      "yukTuri": "Oversize",
+      "vazn": "20 tn",
+      "narx": "2 500 000",
+      "holat": "Yetkazildi",
+      "holatType": "info",
+      "yaratilganSana": "18.04.2024"
+    },
+    {
+      "id": 2335,
+      "marshrut": "Toshkent → Namangan",
+      "yukTuri": "Fragile",
+      "vazn": "5 tn",
+      "narx": "600 000",
+      "holat": "Bekor qilindi",
+      "holatType": "danger",
+      "yaratilganSana": "15.04.2024"
+    },
+    {
+      "id": 2330,
+      "marshrut": "Qarshi → Toshkent",
+      "yukTuri": "General",
+      "vazn": "15 tn",
+      "narx": "1 800 000",
+      "holat": "Faol",
+      "holatType": "success",
+      "yaratilganSana": "12.04.2024"
+    },
+    {
+      "id": 2328,
+      "marshrut": "Termiz → Samarqand",
+      "yukTuri": "Hazardous",
+      "vazn": "10 tn",
+      "narx": "3 200 000",
+      "holat": "Yo'lda",
+      "holatType": "warning",
+      "yaratilganSana": "10.04.2024"
+    },
+    {
+      "id": 2325,
+      "marshrut": "Farg'ona → Toshkent",
+      "yukTuri": "General",
+      "vazn": "18 tn",
+      "narx": "2 100 000",
+      "holat": "Yetkazildi",
+      "holatType": "info",
+      "yaratilganSana": "08.04.2024"
+    },
+    {
+      "id": 2320,
+      "marshrut": "Toshkent → Qarshi",
+      "yukTuri": "Ofragile",
+      "vazn": "7 tn",
+      "narx": "900 000",
+      "holat": "Faol",
+      "holatType": "success",
+      "yaratilganSana": "05.04.2024"
+    },
+    {
+      "id": 2315,
+      "marshrut": "Samarqand → Buxoro",
+      "yukTuri": "General",
+      "vazn": "25 tn",
+      "narx": "1 500 000",
+      "holat": "Yetkazildi",
+      "holatType": "info",
+      "yaratilganSana": "02.04.2024"
+    },
+    {
+      "id": 2310,
+      "marshrut": "Nukus → Toshkent",
+      "yukTuri": "Oversize",
+      "vazn": "30 tn",
+      "narx": "4 000 000",
+      "holat": "Yo'lda",
+      "holatType": "warning",
+      "yaratilganSana": "01.04.2024"
+    }
+  ],
+  "recordsTotal": 10,
+  "recordsFiltered": 10,
+  "totalSum": 0
+}
