@@ -14,5 +14,13 @@ Loyihada - kirish, asosiy dashboard va yuk haqidagi informatsiya pagelaridan ibo
 - Role orqali statusni o'zgartirish funksiyasi ochiladi yoki ochilmaydi
 
 ## O'rnatish
-cmd yoki bash qora oynasiga kirin
-``````
+cmd yoki bash qora oynasiga kiring
+```git clone https://github.com/NurzodMardiyev/test.git```
+comandasini bering!
+```npm install``` comondasi orqali node modulesni yuklab olasiz va loyihaga run berasiz.
+
+## Muhim
+Agar Jadval malumotlari yuklanmasdan loading bo'lib tursa hoxlagan buttonni bosish jadvalni yuklaydi.
+Bu xatolik emas backenddan emas jsondan malumot kelganligi uchun shunaqa bo'ladi
+Yuk informatsiya pagega o'tkanizdan keyin loading bo'lib qolda orqaga tugmasini bosvorishingiz mumkin.
+Bu ham xatolikmas jsondan kelgani uchun Sababi asinxron sinxron yuklanishda
