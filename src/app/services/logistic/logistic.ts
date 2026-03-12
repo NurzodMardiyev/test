@@ -51,17 +51,6 @@ export class LogisticService {
       );
   }
 
-  updateShipmentStatus(id: string, status: any): Observable<any> {
-    return this.apiConfigService
-      .loadConfigAndGetResultUrl('logistics-routes', 'routes_list')
-      .pipe(
-        switchMap(cfg => {
-          this.moduleUrl = cfg;
-          return this.http.get<any>(`${cfg.host}${cfg.url}`);
-        })
-      );
-  }
-
   getShipmentInfo(id: number): Observable<any> {
     return this.apiConfigService
       .loadConfigAndGetResultUrl('logistics-shipments', 'shipment_info')

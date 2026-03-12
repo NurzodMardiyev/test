@@ -57,18 +57,7 @@ export const apiConfigData: ApiUrls[] = [
         showSuccess: false,
         showWarning: true,
         roles: ['ROLE_LOGISTICS_READ']
-      },
-      {
-        url: '/drivers.json',
-        method: 'GET',
-        label: 'drivers_list',
-        comment: 'Haydovchilar ro\'yxati',
-        active: true,
-        showSuccess: false,
-        showWarning: true,
-        roles: ['ROLE_LOGISTICS_READ']
-      },
-
+      }
     ]
   },
 ];

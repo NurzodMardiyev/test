@@ -25,7 +25,7 @@ import { ThousandSpacePipe } from '../pipes/thousand-space.pipe';
 import { ThousandSpaceNumberPipe } from '../pipes/thousand-space-number.pipe';
 import { Tag } from 'primeng/tag';
 import { startOfMonth } from 'date-fns';
-import { DataTableInput } from './datatable-input.model';
+import {DataTableInput, TableHeaderDTO, TableRowDto} from './datatable-input.model';
 import { TableSortComponent } from '../table-sort/table-sort.component';
 
 @Component({
@@ -44,8 +44,8 @@ export class DataTableComponent implements OnInit, OnChanges {
 
   public permissions: Record<string, boolean> = {};
 
-  @Input() tableHeader: any = { headerCol: [], headerRow: [] };
-  @Input() tableData: any[] = [];
+  @Input() tableHeader: TableHeaderDTO  = { headerCol: [], headerRow: [] };
+  @Input() tableData: TableRowDto[] = [];
   @Input() loadFn?: (input: DataTableInput) => Observable<any>;
   @Input() dateStart: Date = startOfMonth(new Date());
   @Input() dateEnd: Date = new Date();

@@ -8,11 +8,6 @@ import {FindResultApiUrl} from './apiConfigDto';
 })
 export class ApiConfigService {
 
-  /**
-   * Moduldan label bo'yicha URL va host qaytaradi.
-   * @param module - api-config.data.ts.ts dagi module nomi
-   * @param label  - api-config.data.ts.ts dagi list[].label
-   */
   loadConfigAndGetResultUrl(module: string, label: string): Observable<FindResultApiUrl> {
     const moduleConfig = apiConfigData.find(m => m.module === module && m.active);
 

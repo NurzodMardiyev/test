@@ -4,7 +4,7 @@ import { CardConfig, Status } from '../../component/status/status';
 import { Card } from 'primeng/card';
 import {DataTableComponent} from '../../component/data-table/data-table.component';
 import {shipmentsTableHeader} from './dashboard-table';
-import {DataTableInput} from '../../component/data-table/datatable-input.model';
+import {DataTableInput, TableRowDto} from '../../component/data-table/datatable-input.model';
 import {History} from '../../component/history/history';
 import {LogisticService} from '../../services/logistic/logistic';
 import {Router} from '@angular/router';
@@ -26,7 +26,7 @@ export class Dashboard implements OnInit {
   cardConfigs: CardConfig[] = [];
 
   tableHeader = shipmentsTableHeader;
-  tableData: any[] = [];
+  tableData: TableRowDto[] = [];
   totalRecords = 0;
 
   historyVisible: boolean = false;
@@ -103,7 +103,7 @@ export class Dashboard implements OnInit {
   }
 
   onCardClick(id: string): void {
-    console.log('Card clicked:', id);
+    console.log(id);
 
     this.router.navigate(['/info'], {
       queryParams: { id: id }
@@ -111,8 +111,7 @@ export class Dashboard implements OnInit {
   }
 
   onCardClickStatus(id: string): void {
-    console.log('Card clicked:', id);
-
+    console.log(id);
   }
 
   onModalOpen(event: any): void {
